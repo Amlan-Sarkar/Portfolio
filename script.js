@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'shap explainability': ['shap'],
         'shap': ['shap explainability'],
         'cross-validation': ['cross-validation', 'grouped 5-fold cross-validation'],
-        'predictive modeling': ['machine learning', 'extra trees', 'random forest', 'bilstm', 'gru', 'votingclassifier'],
+        'predictive modeling': ['machine learning', 'extra trees', 'random forest', 'bilstm', 'gru'],
         'model evaluation': ['rmse', 'mae', 'mape', 'r²', 'directional accuracy']
     };
 
@@ -320,6 +320,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const expCount = portfolioData.experience.length;
         const projCount = portfolioData.projects.length;
         const liveApps = portfolioData.projects.filter((p) => Boolean(p.link)).length;
+        const streamlitApps = portfolioData.projects.filter((p) => (p.link || '').includes('streamlit')).length;
+        const releaseCount = Math.max(0, liveApps - streamlitApps);
+        const projSubLabel = streamlitApps === projCount
+            ? `${liveApps} Live Streamlit Apps`
+            : `${streamlitApps} Live ML · ${releaseCount} Cross-Platform`;
         const certCount = portfolioData.certifications.length;
         const ghUser = portfolioData.personalInfo.githubUsername || 'Amlan-Sarkar';
 
@@ -334,11 +339,11 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="bento-tile spotlight-card reveal-on-scroll">
                 <div class="bento-tile-top">
-                    <span>ML Systems</span>
+                    <span>Projects</span>
                     <i class="fas fa-layer-group" aria-hidden="true"></i>
                 </div>
-                <div class="bento-tile-value">${projCount} End-to-End</div>
-                <div class="bento-tile-sub">${liveApps} Live Streamlit Apps</div>
+                <div class="bento-tile-value">${projCount} Shipped</div>
+                <div class="bento-tile-sub">${projSubLabel}</div>
             </div>
             <div class="bento-tile spotlight-card reveal-on-scroll">
                 <div class="bento-tile-top">
@@ -469,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="banner-overlay-tags">
                                 <span class="banner-status-badge">
                                     <span class="badge-dot-live" aria-hidden="true"></span>
-                                    Live Deployment
+                                    ${escapeHtml(project.linkBadge || 'Live Deployment')}
                                 </span>
                             </div>
                         ` : ''}
@@ -490,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ${project.link ? `
                             <a href="${escapeHtml(project.link)}" target="_blank" rel="noopener noreferrer" class="btn-craft btn-secondary-craft">
                                 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                <span>Live App</span>
+                                <span>${escapeHtml(project.linkLabel || 'Live App')}</span>
                             </a>
                         ` : ''}
                         ${project.github ? `
@@ -695,92 +700,95 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderCaseStudySvg(visualType) {
         if (visualType === 'bigmart') {
             return `
-                <svg viewBox="0 0 540 185" class="drawer-visual-svg" role="img" aria-label="BigMart Extra Trees validation comparison and top sales drivers">
-                    <text x="14" y="20" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">VALIDATION R² (EXTRA TREES REGRESSOR)</text>
+                <svg viewBox="0 0 540 185" class="drawer-visual-svg" role="img" aria-label="BigMart Store Roll-Up accuracy, XGBoost GroupKFold R², and top sales drivers">
+                    <text x="14" y="20" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">VERIFIED 5-FOLD GROUPKFOLD &amp; STORE ROLL-UP PERFORMANCE</text>
 
-                    <text x="14" y="48" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11">Holdout Split</text>
-                    <rect x="140" y="36" width="290" height="16" rx="4" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                    <rect x="140" y="36" width="180" height="16" rx="4" fill="var(--emerald)"/>
-                    <text x="438" y="48" fill="var(--emerald)" font-family="var(--font-mono)" font-size="11" font-weight="600">0.6194 (MAE ₹711.53)</text>
+                    <text x="14" y="48" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11">Store Roll-Up (10)</text>
+                    <rect x="142" y="36" width="236" height="16" rx="4" fill="var(--bg-subtle)" stroke="var(--border)"/>
+                    <rect x="142" y="36" width="226" height="16" rx="4" fill="var(--emerald)"/>
+                    <text x="386" y="48" fill="var(--emerald)" font-family="var(--font-mono)" font-size="11" font-weight="600">95.91% (R² 0.9988)</text>
 
-                    <text x="14" y="76" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="11">5-Fold Grouped CV</text>
-                    <rect x="140" y="64" width="290" height="16" rx="4" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                    <rect x="140" y="64" width="173" height="16" rx="4" fill="var(--accent)"/>
-                    <text x="438" y="76" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="600">0.5982 (MAE ₹757)</text>
+                    <text x="14" y="76" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="11">XGBoost SKU CV</text>
+                    <rect x="142" y="64" width="236" height="16" rx="4" fill="var(--bg-subtle)" stroke="var(--border)"/>
+                    <rect x="142" y="64" width="142" height="16" rx="4" fill="var(--accent)"/>
+                    <text x="386" y="76" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="600">0.6000 (Holdout 0.619)</text>
 
                     <line x1="14" y1="98" x2="526" y2="98" stroke="var(--border)" stroke-dasharray="4 4"/>
-                    <text x="14" y="118" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">VERIFIED TOP SALES DRIVERS · 14,204 RECORDS · 1,559 ITEMS · 10 OUTLETS</text>
+                    <text x="14" y="118" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">PERMUTATION R² DROP DRIVERS · CONFORMAL INTERVALS · TOP-25% SKU AUC</text>
 
-                    <rect x="14" y="132" width="158" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
-                    <text x="26" y="148" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">#1 DRIVER</text>
-                    <text x="26" y="161" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">Outlet Type</text>
+                    <rect x="14" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
+                    <text x="26" y="148" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">#1 DRIVER (R² DROP)</text>
+                    <text x="26" y="161" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">Item MRP (42.7%)</text>
 
-                    <rect x="190" y="132" width="158" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
-                    <text x="202" y="148" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">#2 DRIVER</text>
-                    <text x="202" y="161" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">MRP Segment</text>
+                    <rect x="190" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+                    <text x="202" y="148" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">#2 DRIVER (R² DROP)</text>
+                    <text x="202" y="161" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">Outlet Type (41.1%)</text>
 
-                    <rect x="366" y="132" width="158" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
-                    <text x="378" y="148" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">#3 DRIVER</text>
-                    <text x="378" y="161" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">Item MRP</text>
+                    <rect x="366" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+                    <text x="378" y="148" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">90% CONFORMAL · AUC</text>
+                    <text x="378" y="161" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">90.0% Cov · 0.8894</text>
                 </svg>
             `;
         }
 
         if (visualType === 'stock') {
             return `
-                <svg viewBox="0 0 540 185" class="drawer-visual-svg" role="img" aria-label="Stock Market Prediction return pipeline and R² 0.8510 benchmark">
-                    <text x="14" y="20" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">STATIONARY RETURN PIPELINE &amp; TOP R² PERFORMANCE</text>
+                <svg viewBox="0 0 540 185" class="drawer-visual-svg" role="img" aria-label="Stock Market Prediction 5-fold walk-forward, high-conviction DA, conformal coverage, and strategy backtest">
+                    <text x="14" y="20" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">WALK-FORWARD VALIDATION, HIGH-CONVICTION DA &amp; STRATEGY BACKTEST</text>
 
-                    <rect x="14" y="34" width="152" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                    <text x="24" y="52" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">DIAGNOSIS</text>
-                    <text x="24" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">Fixed Price Extrapolation</text>
+                    <rect x="14" y="34" width="160" height="44" rx="6" fill="var(--emerald-subtle)" stroke="var(--emerald-border)"/>
+                    <text x="24" y="51" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">5-FOLD WALK-FORWARD</text>
+                    <text x="24" y="67" fill="var(--emerald)" font-family="var(--font-mono)" font-size="12" font-weight="700">R² 0.9968 · 99.02%</text>
 
-                    <path d="M170 56 L188 56" stroke="var(--accent)" stroke-width="1.5"/>
-                    <rect x="192" y="34" width="156" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
-                    <text x="202" y="52" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">FEATURES</text>
-                    <text x="202" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">60-Day Return Window</text>
+                    <rect x="190" y="34" width="160" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
+                    <text x="200" y="51" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">TOP-30% HIGH-CONV DA</text>
+                    <text x="200" y="67" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12" font-weight="700">68.42% (vs 44%)</text>
 
-                    <path d="M352 56 L370 56" stroke="var(--emerald)" stroke-width="1.5"/>
-                    <rect x="374" y="34" width="152" height="44" rx="6" fill="var(--emerald-subtle)" stroke="var(--emerald-border)"/>
-                    <text x="384" y="52" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">PEAK FIT (BiLSTM &amp; RF)</text>
-                    <text x="384" y="68" fill="var(--emerald)" font-family="var(--font-mono)" font-size="13" font-weight="700">R² 0.8510</text>
+                    <rect x="366" y="34" width="160" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+                    <text x="376" y="51" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">RF STRATEGY BACKTEST</text>
+                    <text x="376" y="67" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="12" font-weight="700">+11.00% · Sharpe 1.08</text>
 
-                    <text x="14" y="106" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">TOP VERIFIED R² SCALE (0.00 → 1.00)</text>
-                    <rect x="14" y="116" width="512" height="14" rx="4" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                    <rect x="14" y="116" width="435" height="14" rx="4" fill="var(--emerald)"/>
-                    <text x="456" y="127" fill="var(--emerald)" font-family="var(--font-mono)" font-size="10" font-weight="700">85.1%</text>
+                    <text x="14" y="104" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">VOLATILITY-SCALED 95% CONFORMAL BAND COVERAGE (TESTSET · ±$42.21)</text>
+                    <rect x="14" y="114" width="446" height="14" rx="4" fill="var(--bg-subtle)" stroke="var(--border)"/>
+                    <rect x="14" y="114" width="435" height="14" rx="4" fill="var(--emerald)"/>
+                    <text x="470" y="125" fill="var(--emerald)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">97.6%</text>
 
-                    <text x="14" y="154" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">EVALUATION SUITE: RMSE · MAE · MAPE · R² · DIRECTIONAL ACCURACY · SHAP</text>
-                    <text x="14" y="172" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="10.5">6 Architectures Compared: BiLSTM, GRU, XGBoost, Random Forest, Linear Regression &amp; Weighted Ensemble</text>
+                    <text x="14" y="153" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9.8">TESTSET (125d): RF R² 0.8510 · BiLSTM R² 0.8510 · TOP-4 ENSEMBLE R² 0.8503 &gt; NAIVE 0.8496</text>
+                    <text x="14" y="171" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="10.5">5-Tab Workbench: Next-Day T+1 Forecast, Conformal Risk Bands, Strategy Backtest &amp; SHAP</text>
                 </svg>
             `;
         }
 
         return `
-            <svg viewBox="0 0 540 170" class="drawer-visual-svg" role="img" aria-label="Parkinson's PCA dimensionality reduction from 24 features to 8 components retaining 95% variance">
-                <text x="14" y="20" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">DIMENSIONALITY REDUCTION &amp; PREPROCESSING FLOW (UCI · 195 OBS)</text>
+            <svg viewBox="0 0 540 185" class="drawer-visual-svg" role="img" aria-label="Droply cross-platform Windows and Android architecture with hardened local API">
+                <text x="14" y="20" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">DUAL-PLATFORM ARCHITECTURE · RELEASE v1.4.7 · 100% LOCAL EXECUTION</text>
 
-                <text x="14" y="52" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="11">Raw Feature Space</text>
-                <rect x="155" y="40" width="280" height="16" rx="4" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
-                <rect x="155" y="40" width="280" height="16" rx="4" fill="var(--accent)" opacity="0.35"/>
-                <text x="444" y="52" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">24 Features</text>
+                <rect x="14" y="34" width="160" height="46" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
+                <text x="24" y="51" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">WINDOWS DESKTOP</text>
+                <text x="24" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">FastAPI · SSE · WebView2</text>
 
-                <text x="14" y="82" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11">PCA Projection</text>
-                <rect x="155" y="70" width="280" height="16" rx="4" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                <rect x="155" y="70" width="93" height="16" rx="4" fill="var(--emerald)"/>
-                <text x="444" y="82" fill="var(--emerald)" font-family="var(--font-mono)" font-size="11" font-weight="600">8 PCs (95% Var)</text>
+                <rect x="190" y="34" width="160" height="46" rx="6" fill="var(--emerald-subtle)" stroke="var(--emerald-border)"/>
+                <text x="200" y="51" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">RESILIENT CORE</text>
+                <text x="200" y="67" fill="var(--emerald)" font-family="var(--font-sans)" font-size="11" font-weight="600">1,000+ Sites · 403 Retry</text>
 
-                <rect x="14" y="106" width="162" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                <text x="24" y="124" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">IMBALANCE</text>
-                <text x="24" y="139" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">RandomOverSampler</text>
+                <rect x="366" y="34" width="160" height="46" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+                <text x="376" y="51" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">ANDROID NATIVE</text>
+                <text x="376" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">Kotlin · Compose · SAF</text>
 
-                <rect x="189" y="106" width="162" height="44" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                <text x="199" y="124" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">SCALING</text>
-                <text x="199" y="139" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">MinMaxScaler [-1, 1]</text>
+                <line x1="14" y1="98" x2="526" y2="98" stroke="var(--border)" stroke-dasharray="4 4"/>
+                <text x="14" y="118" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">LOCAL-FIRST SECURITY &amp; VERIFIED RELEASE PIPELINE</text>
 
-                <rect x="364" y="106" width="162" height="44" rx="6" fill="var(--emerald-subtle)" stroke="var(--emerald-border)"/>
-                <text x="374" y="124" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">ENSEMBLE</text>
-                <text x="374" y="139" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">VotingClassifier</text>
+                <rect x="14" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
+                <text x="24" y="147" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">API GUARD</text>
+                <text x="24" y="160" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">127.0.0.1 · X-Auth-Token</text>
+
+                <rect x="190" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
+                <text x="200" y="147" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">PRIVACY</text>
+                <text x="200" y="160" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">Zero Telemetry · Subpath</text>
+
+                <rect x="366" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
+                <text x="376" y="147" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">DELIVERY</text>
+                <text x="376" y="160" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">EXE / ZIP / APK · SHA-256</text>
             </svg>
         `;
     }
@@ -863,7 +871,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${project.link ? `
                         <a href="${escapeHtml(project.link)}" target="_blank" rel="noopener noreferrer" class="btn-craft btn-primary-craft">
                             <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span>Open Live Streamlit App</span>
+                            <span>${escapeHtml(project.drawerLinkLabel || 'Open Live Streamlit App')}</span>
                         </a>
                     ` : ''}
                     ${project.github ? `

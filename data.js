@@ -40,15 +40,18 @@ const portfolioData = {
       duration: "Aug 2026 – Sep 2026",
       link: "",
       description: [
-        "Analyzed 14,204 sales records across 1,559 products and 10 outlets to identify sales drivers and predict item-level outlet sales.",
-        "Performed data cleaning, exploratory data analysis, visualization, and feature engineering to uncover retail sales patterns and business insights.",
-        "Delivered an interactive Streamlit application covering sales prediction, model performance, methodology, and feature-importance analysis."
+        "Engineered a leak-free retail forecasting pipeline over 14,204 records (8,523 train + 5,681 test across 1,559 SKUs and 10 outlets) with fold-wise imputation, EDA, and engineered pricing/outlet features (4-tier MRP_Cluster, Outlet_Age).",
+        "Benchmarked 7 regression models under 5-fold GroupKFold (XGBoost R² 0.6000, -34.7% RMSE vs baseline; holdout R² 0.6189) and calibrated conformal intervals reaching 90.0% coverage, 95.91% 10-store roll-up accuracy (R² 0.9988), and 0.8894 top-quartile SKU AUC.",
+        "Shipped a 4-tab Streamlit intelligence suite featuring live grouped SHAP drivers (Item MRP 42.7%, Outlet Type 41.1%), a What-If Simulator, Batch CSV Roll-Up, and Error Analysis."
       ],
       skills: [
         "Python",
         "SQL",
         "Pandas",
         "NumPy",
+        "Scikit-Learn",
+        "XGBoost",
+        "SHAP",
         "Data Cleaning",
         "EDA",
         "Data Visualization",
@@ -64,13 +67,14 @@ const portfolioData = {
       duration: "May 2026 – Jul 2026",
       link: "",
       description: [
-        "Developed an end-to-end stock market prediction system using historical stock data, return-based features, and a 60-day lookback window.",
-        "Built and evaluated six forecasting approaches: BiLSTM, GRU, XGBoost, Random Forest, Linear Regression, and a weighted Ensemble using RMSE, MAE, MAPE, R², and directional accuracy.",
-        "Achieved R² of 0.8510 with BiLSTM and Random Forest and integrated SHAP-based interpretability into an interactive Streamlit dashboard."
+        "Re-architected an extrapolating price-scaler pipeline around stationary return features, 11 technical indicators, and a 60-day lookback window to eliminate data leakage.",
+        "Benchmarked BiLSTM, GRU, XGBoost, Random Forest, Linear Regression, and an outlier-filtered Top-4 Ensemble against Naive Persistence across 5-fold walk-forward CV (R² 0.9968 · 99.02% price accuracy) and a 125-day holdout (R² 0.8510).",
+        "Delivered +11.00% strategy returns (Sharpe 1.08 vs +6.62% Buy & Hold), 68.42% Top-30% high-conviction directional accuracy, and 97.6% conformal 95% band coverage inside a 5-tab Streamlit + SHAP workbench."
       ],
       skills: [
         "Python",
         "Machine Learning",
+        "Scikit-Learn",
         "BiLSTM",
         "GRU",
         "XGBoost",
@@ -88,37 +92,38 @@ const portfolioData = {
       category: "Data Analytics & Machine Learning",
       banner: "assets/bigmart-sales-banner.svg",
       summary:
-        "End-to-end retail sales analysis and prediction combining exploratory data analysis, feature engineering, machine learning, and an interactive Streamlit dashboard.",
+        "End-to-end retail sales analysis and prediction combining GroupKFold validation, conformal quantile intervals, store/category roll-ups, SHAP explainability, and an interactive Streamlit dashboard.",
       metrics: [
-        { value: "R² 0.6194", label: "Holdout · Extra Trees", highlight: true },
-        { value: "MAE ₹711.53", label: "Holdout Error" },
-        { value: "R² 0.5982", label: "5-Fold Grouped CV" },
-        { value: "14,204", label: "Records · 10 Outlets" }
+        { value: "95.91%", label: "Store Roll-Up Acc", highlight: true },
+        { value: "90.0%", label: "Conformal Coverage" },
+        { value: "AUC 0.8894", label: "Top-25% SKU" },
+        { value: "R² 0.6000", label: "5-Fold CV · XGBoost" }
       ],
       descriptions: [
-        "Analyzed 14,204 records (train and test combined) across 1,559 products and 10 outlets using Python, Pandas, NumPy, and data visualization.",
-        "Performed data cleaning, exploratory data analysis, visualization, and feature engineering to identify retail sales patterns and business insights.",
-        "Compared Linear Regression, Random Forest, Extra Trees, XGBoost, and LightGBM using grouped 5-fold cross-validation, grouping by Item Identifier to evaluate generalization to unseen products.",
-        "Selected Extra Trees Regressor, achieving a holdout R² of 0.6194 and MAE of ₹711.53. Grouped cross-validation achieved a mean R² of 0.5982 and MAE of ₹757.",
-        "Identified Outlet Type, MRP Segment, and Item MRP as the strongest sales drivers and developed a Streamlit app for sales prediction, model evaluation, and feature-importance analysis."
+        "Analyzed 14,204 records (8,523 train + 5,681 test) across 1,559 products and 10 outlets using Python, Pandas, NumPy, and leak-free fold-wise imputation.",
+        "Compared Ridge Regression, Random Forest, Extra Trees, XGBoost, LightGBM, HistGBR (Poisson), and a Stacking Ensemble under 5-fold GroupKFold grouped by Item Identifier.",
+        "Selected XGBoost (GroupKFold R² 0.6000, RMSE ₹1,078.5, -34.7% RMSE vs baseline; holdout R² 0.6189, Stacking Ensemble R² 0.6194) and calibrated out-of-fold 90% conformal quantile intervals (90.0% coverage).",
+        "Rolled up SKU forecasts to 10-store budgets (95.91% accuracy, R² 0.9988) and 30 Outlet × Category segments (94.92% accuracy, R² 0.9992), plus top-quartile SKU classification (ROC-AUC 0.8894).",
+        "Identified Item MRP (42.7%), Outlet Type (41.1%), and Outlet ID (7.3%) via permutation R² drop and built a 4-tab Streamlit app with live grouped SHAP drivers and a What-If Simulator."
       ],
       caseStudy: {
         problem:
-          "Predict item-level outlet sales across 1,559 retail products and 10 outlets while ensuring the model generalizes to unseen Item Identifiers rather than memorizing product IDs.",
+          "Predict item-level outlet sales across 1,559 retail SKUs and 10 outlets without memorizing Item Identifiers, while turning ~0.60 R² SKU estimates into calibrated risk bands and budget-grade store forecasts.",
         pipeline: [
-          { step: "1. Ingestion", detail: "14,204 combined train/test retail records" },
-          { step: "2. Cleaning & EDA", detail: "Imputation, outlet profiling & feature engineering" },
-          { step: "3. Grouped CV", detail: "5-fold CV grouped by Item Identifier" },
-          { step: "4. Model Selection", detail: "Extra Trees selected over LR, RF, XGBoost & LightGBM" },
-          { step: "5. Streamlit App", detail: "Live prediction, CV metrics & driver insights" }
+          { step: "1. Leak-Free Prep", detail: "14,204 records with fold-wise weight & size imputation" },
+          { step: "2. Feature Engineering", detail: "4-tier MRP_Cluster, FD/DR/NC & zero-visibility fix" },
+          { step: "3. GroupKFold CV", detail: "7 models benchmarked on unseen Item Identifiers" },
+          { step: "4. Conformal & Roll-Up", detail: "90% q05/q95 calibration + 95.91% store aggregation" },
+          { step: "5. 4-Tab Streamlit App", detail: "Live grouped SHAP, What-If Simulator & Batch CSV" }
         ],
-        drivers: ["Outlet Type", "MRP Segment", "Item MRP"],
+        drivers: ["Item MRP (42.7% R² Drop)", "Outlet Type (41.1% R² Drop)", "Outlet ID (7.3% R² Drop)"],
         modelsEvaluated: [
-          { name: "Extra Trees Regressor", badge: "Selected", note: "Holdout R² 0.6194 · MAE ₹711.53" },
-          { name: "Linear Regression", badge: "Evaluated" },
-          { name: "Random Forest", badge: "Evaluated" },
-          { name: "XGBoost", badge: "Evaluated" },
-          { name: "LightGBM", badge: "Evaluated" }
+          { name: "XGBoost Regressor", badge: "Selected", note: "GroupKFold R² 0.6000 · Holdout R² 0.6189" },
+          { name: "Stacking Ensemble", badge: "Evaluated", note: "Holdout R² 0.6194" },
+          { name: "Store & Category Roll-Ups", badge: "95.91% Acc", note: "10 stores R² 0.9988 · 30 segments 94.92%" },
+          { name: "Conformal 90% Intervals", badge: "90.0% Cov", note: "Calibrated q05/q95 (Δ ±₹16.5)" },
+          { name: "Top-Quartile Classifier", badge: "AUC 0.8894", note: "Spots high-revenue SKUs (≥ ₹3,101)" },
+          { name: "Extra Trees / RF / LightGBM / HistGBR / Ridge", badge: "Benchmarked" }
         ],
         visualType: "bigmart"
       },
@@ -127,9 +132,9 @@ const portfolioData = {
         "Pandas",
         "NumPy",
         "Scikit-Learn",
-        "Extra Trees",
         "XGBoost",
         "LightGBM",
+        "SHAP",
         "Streamlit"
       ],
       link: "https://bigmart-sales-intelligence-amlan-sarkar.streamlit.app/",
@@ -142,38 +147,37 @@ const portfolioData = {
       category: "Machine Learning & Analytics",
       banner: "assets/stock-prediction-banner.svg",
       summary:
-        "Interactive stock market prediction dashboard comparing deep learning, ensemble, and traditional machine learning approaches using return-based features.",
+        "End-to-end stock forecasting dashboard comparing 6 architectures against a Naive Persistence baseline across 5-fold walk-forward validation, volatility-scaled conformal bands, high-conviction directional accuracy, and strategy backtesting.",
       metrics: [
-        { value: "R² 0.8510", label: "BiLSTM & Random Forest", highlight: true },
-        { value: "60-Day", label: "Return Lookback" },
-        { value: "6 Models", label: "DL · Tree · Ensemble" },
-        { value: "SHAP", label: "Explainability" }
+        { value: "R² 0.9968", label: "5-Fold Walk-Forward", highlight: true },
+        { value: "97.6%", label: "Conformal Coverage" },
+        { value: "68.42%", label: "Top-30% High-Conv DA" },
+        { value: "+11.00%", label: "RF Strategy · Sharpe 1.08" }
       ],
       descriptions: [
-        "Developed an interactive Streamlit dashboard for comparing multiple stock forecasting approaches and analyzing model performance.",
-        "Built and evaluated BiLSTM, GRU, XGBoost, Random Forest, Linear Regression, and weighted Ensemble models.",
-        "Rebuilt the prediction pipeline around stationary, return-based features with a 60-day lookback after diagnosing MinMaxScaler extrapolation issues.",
-        "Evaluated forecasting performance using RMSE, MAE, MAPE, R², and directional accuracy.",
-        "Applied SHAP explainability to interpret feature contributions and understand model predictions."
+        "Built a 5-tab Streamlit forecasting workbench comparing BiLSTM, GRU, XGBoost, Random Forest, Linear Regression, and an outlier-filtered Top-4 Ensemble against a Naive Persistence baseline.",
+        "Diagnosed price-level MinMaxScaler extrapolation failure and rebuilt around stationary return features with a 60-day lookback window and 11 technical indicators.",
+        "Achieved R² 0.9968 and 99.02% price accuracy (MAPE 0.98%) across 1,135 days of 5-fold expanding walk-forward validation (2013–2018), plus R² 0.8510 on the 125-day Testset with RF (RMSE 18.4719) and BiLSTM (18.4728).",
+        "Reached 68.42% Top-30% high-conviction directional accuracy (BiLSTM & Ensemble vs 44.00% Naive), 97.6% empirical coverage on 95% volatility-scaled conformal bands (±$42.21), and +11.00% strategy return (Sharpe 1.08 vs +6.62% Buy & Hold).",
+        "Integrated live T+1 next-day forecast cards, SHAP feature attribution, and 5 automated CI unit tests across the inference and backtesting pipeline."
       ],
       caseStudy: {
         problem:
-          "Standard price-level MinMaxScaler pipelines break down when stock prices trend outside historical ranges; rebuild forecasting around stationary return features and compare 6 model families transparently.",
+          "Standard price-level MinMaxScaler pipelines fail out-of-range and look accurate only from lag-1 price autocorrelation; rebuild with stationary returns, benchmark against Naive Persistence, and quantify risk with conformal bands and strategy backtesting.",
         pipeline: [
-          { step: "1. Diagnosis", detail: "Identified MinMaxScaler extrapolation failure" },
-          { step: "2. Return Features", detail: "Stationary returns with 60-day lookback window" },
-          { step: "3. Multi-Model Train", detail: "BiLSTM, GRU, XGBoost, RF, LR & Ensemble" },
-          { step: "4. 5-Metric Eval", detail: "RMSE, MAE, MAPE, R² & Directional Accuracy" },
-          { step: "5. SHAP Dashboard", detail: "Interactive Streamlit feature-attribution view" }
+          { step: "1. Stationary Returns", detail: "60-day lookback + 11 technical indicators (no leakage)" },
+          { step: "2. 5-Fold Walk-Forward", detail: "Expanding 2013–2018 CV achieving R² 0.9968 · 99.02% Acc" },
+          { step: "3. Multi-Model & Naive", detail: "BiLSTM, GRU, XGBoost, RF, LR & Top-4 Ensemble vs Naive" },
+          { step: "4. Conformal & Strategy", detail: "97.6% interval coverage + +11.00% / Sharpe 1.08 backtest" },
+          { step: "5. 5-Tab Streamlit App", detail: "Next-day T+1 forecast, Strategy Backtest & SHAP" }
         ],
-        drivers: ["60-Day Stationary Returns", "BiLSTM & RF Top Fit (R² 0.8510)", "SHAP Feature Attribution"],
+        drivers: ["99.02% Walk-Forward Price Acc", "68.42% Top-30% High-Conv DA", "+11.00% RF Strategy (Sharpe 1.08)"],
         modelsEvaluated: [
-          { name: "BiLSTM", badge: "Top R² 0.8510" },
-          { name: "Random Forest", badge: "Top R² 0.8510" },
-          { name: "GRU", badge: "Evaluated" },
-          { name: "XGBoost", badge: "Evaluated" },
-          { name: "Linear Regression", badge: "Evaluated" },
-          { name: "Weighted Ensemble", badge: "Evaluated" }
+          { name: "Random Forest", badge: "Top RMSE 18.47", note: "R² 0.8510 · 98.74% Acc · +11.00% (Sharpe 1.08)" },
+          { name: "BiLSTM", badge: "Top R² 0.8510", note: "68.42% Top-30% DA · +9.51% (Sharpe 0.86)" },
+          { name: "Top-4 Filtered Ensemble", badge: "Beats Naive", note: "R² 0.8503 · 68.42% Top-30% DA" },
+          { name: "GRU / XGBoost / Linear Reg.", badge: "Benchmarked", note: "Outlier LR excluded from Ensemble" },
+          { name: "Naive Persistence Baseline", badge: "Benchmark", note: "RMSE 18.5546 · R² 0.8496 · DA 44.00%" }
         ],
         visualType: "stock"
       },
@@ -191,52 +195,58 @@ const portfolioData = {
     },
 
     {
-      id: "parkinsons-detection",
-      title: "Parkinson's Disease Detection System",
-      category: "Machine Learning",
-      banner: "assets/parkinsons-detection-banner.svg",
+      id: "droply",
+      title: "Droply — Cross-Platform Media Engine",
+      category: "Full-Stack Desktop & Android App",
+      banner: "assets/droply-banner.svg",
+      linkBadge: "Release v1.4.7",
+      linkLabel: "Releases",
+      drawerLinkLabel: "View Release v1.4.7",
       summary:
-        "Machine learning classification system for Parkinson's disease detection using preprocessing, dimensionality reduction, class-imbalance handling, and ensemble classification.",
+        "Local-first Windows & Android media downloader combining a hardened FastAPI + SSE desktop backend and native Kotlin + Jetpack Compose Android app with live queue telemetry, resilient extraction, and zero telemetry.",
       metrics: [
-        { value: "95% Var", label: "8 PCA Components", highlight: true },
-        { value: "24 → 8", label: "Feature Reduction" },
-        { value: "195 Obs", label: "UCI Dataset" },
-        { value: "Voting", label: "Ensemble Classifier" }
+        { value: "v1.4.7", label: "Windows & Android", highlight: true },
+        { value: "1,000+", label: "Supported Sources" },
+        { value: "FastAPI", label: "SSE · WebView2 UI" },
+        { value: "100% Local", label: "Zero Telemetry" }
       ],
       descriptions: [
-        "Worked with the UCI Parkinson's dataset containing 195 observations and 24 features.",
-        "Applied RandomOverSampler for class-imbalance handling and MinMaxScaler with a range of -1 to 1 for feature normalization.",
-        "Applied PCA to reduce the feature space to 8 components while retaining 95% of the variance.",
-        "Compared multiple classification algorithms and developed a VotingClassifier ensemble for final classification.",
-        "Authored a complete project report covering problem definition, preprocessing, methodology, model evaluation, results, and conclusions."
+        "Engineered a cross-platform media downloader in Python (FastAPI + Edge WebView2 on Windows 10/11) and native Kotlin + Jetpack Compose on Android 7.0+ supporting 1,000+ media sites up to 4K/2160p and 4 audio codecs (MP3 320kbps, AAC/M4A, OPUS, WAV).",
+        "Built a real-time Server-Sent Events (SSE) progress, speed, and ETA pipeline with pause/resume recovery, batch queue parsing, URL drag-and-drop, and a Win32 System Tray background mode with completion alerts.",
+        "Implemented hardened local security: 127.0.0.1-only binding, Host & cross-site origin checks, startup cryptographic X-Auth-Token gating all API/SSE routes, traversal guards (is_safe_subpath), and SHA-256 checksummed releases.",
+        "Added self-healing runtime tooling including Deno JS challenge solving, curl_cffi TLS impersonation, HTTP 403 Stable/Nightly extractor auto-retry, SponsorBlock segment skipping, and in-app Windows/Android updaters.",
+        "Built native Android System Share integration, foreground download service, MediaStore/SAF storage routing (Movies/Music/Custom folders), and Netscape cookies.txt authentication alongside automated API, engine, and hardening test suites."
       ],
       caseStudy: {
         problem:
-          "Classify Parkinson's disease from 24 biomedical voice measurements in a small, class-imbalanced dataset (195 observations) without overfitting.",
+          "Build a fast, privacy-preserving media downloader for Windows and Android that survives frequent upstream extractor/bot-challenge breakages while locking down local HTTP control surfaces against cross-site or traversal attacks.",
         pipeline: [
-          { step: "1. UCI Dataset", detail: "195 observations across 24 voice features" },
-          { step: "2. Oversampling", detail: "Balanced minority/majority classes via RandomOverSampler" },
-          { step: "3. Scaling", detail: "MinMaxScaler normalized to [-1, 1]" },
-          { step: "4. PCA (95%)", detail: "Compressed 24 features into 8 principal components" },
-          { step: "5. VotingClassifier", detail: "Combined multiple classifiers into ensemble prediction" }
+          { step: "1. Hardened API", detail: "127.0.0.1 FastAPI server + X-Auth-Token & origin checks" },
+          { step: "2. Resilient Core", detail: "yt-dlp, Deno EJS, curl_cffi TLS & 403 auto-retry" },
+          { step: "3. Live SSE Queue", detail: "Pause/resume persistence, speed, ETA & Win32 tray" },
+          { step: "4. Native Android", detail: "Kotlin + Jetpack Compose, Share intent, MediaStore & SAF" },
+          { step: "5. CI & Releases", detail: "4 pytest suites, Inno Setup/Portable ZIP, APK & SHA256SUMS" }
         ],
-        drivers: ["Class-Imbalance Handling", "[-1, 1] Feature Normalization", "8-Component PCA (95% Variance)"],
+        drivers: ["Zero-Telemetry Local Architecture", "X-Auth-Token & Traversal Hardening", "Dual-Platform Windows + Android"],
         modelsEvaluated: [
-          { name: "VotingClassifier Ensemble", badge: "Final Model" },
-          { name: "PCA Dimensionality Reduction", badge: "24 → 8 (95%)" },
-          { name: "RandomOverSampler", badge: "Class Balance" }
+          { name: "Windows Desktop (v1.4.7)", badge: "Selected", note: "FastAPI + SSE + Edge WebView2 + Win32 Tray" },
+          { name: "Android Native Edition", badge: "Selected", note: "Kotlin + Jetpack Compose + youtubedl-android" },
+          { name: "Extraction & Hardening", badge: "Verified", note: "Deno JS, curl_cffi TLS, X-Auth-Token, SHA-256" },
+          { name: "Automated Test Suite", badge: "Verified", note: "API, Engine, Hardening/Updater & Download tests" }
         ],
-        visualType: "parkinsons"
+        visualType: "droply"
       },
       techStack: [
         "Python",
-        "Pandas",
-        "NumPy",
-        "Scikit-Learn",
-        "PCA",
-        "RandomOverSampler",
-        "VotingClassifier"
+        "FastAPI",
+        "Kotlin",
+        "Jetpack Compose",
+        "WebView2",
+        "FFmpeg",
+        "GitHub"
       ],
+      link: "https://github.com/Amlan-Sarkar/Droply/releases",
+      github: "https://github.com/Amlan-Sarkar/Droply"
     }
   ],
 
