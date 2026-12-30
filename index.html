@@ -7,15 +7,46 @@
     <meta name="description" content="Portfolio of Amlan Sarkar, B.Tech CSE student specializing in Data Science, Data Analytics, Python, SQL, and Machine Learning.">
     <meta name="author" content="Amlan Sarkar">
     <meta name="keywords" content="Amlan Sarkar, Data Analytics, Data Science, Python, SQL, Machine Learning, Portfolio, Ranchi, Sarala Birla University">
-    
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://amlan-portfolio-mochii.vercel.app/">
+
     <!-- Open Graph / Meta -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Amlan Sarkar – Data Analytics &amp; CSE">
+    <meta property="og:url" content="https://amlan-portfolio-mochii.vercel.app/">
+    <meta property="og:title" content="Amlan Sarkar – Data Analytics &amp; Machine Learning">
     <meta property="og:description" content="B.Tech CSE student specializing in Data Science, Data Analytics, Python, SQL, and Machine Learning.">
     <meta property="og:image" content="assets/banner.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Amlan Sarkar – Portfolio">
-    <meta name="twitter:description" content="Data-focused CSE student specializing in Data Analytics">
+    <meta name="twitter:title" content="Amlan Sarkar – Data Analytics &amp; ML Portfolio">
+    <meta name="twitter:description" content="Data-focused CSE student building end-to-end analytics and machine learning systems.">
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Amlan Sarkar",
+            "alternateName": "@amlansarkar",
+            "url": "https://amlan-portfolio-mochii.vercel.app/",
+            "email": "mailto:amlan.sarkar404@gmail.com",
+            "jobTitle": "B.Tech CSE Student · Data Analytics & Machine Learning",
+            "affiliation": {
+                "@type": "CollegeOrUniversity",
+                "name": "Sarala Birla University"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Ranchi",
+                "addressRegion": "Jharkhand",
+                "addressCountry": "IN"
+            },
+            "sameAs": [
+                "https://github.com/Amlan-Sarkar",
+                "https://www.linkedin.com/in/amlansarkar-"
+            ],
+            "knowsAbout": ["Data Analytics", "Machine Learning", "Python", "SQL", "Pandas", "Scikit-Learn", "XGBoost", "SHAP", "Streamlit"]
+        }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" href="assets/my pfp.jpg" type="image/jpeg">
@@ -41,9 +72,12 @@
     </script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=2.1">
+    <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
+
+    <!-- Top Reading Progress Line -->
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
     <!-- Subtle Background Ambient Grid & Spotlight -->
     <div class="bg-grid-pattern" aria-hidden="true"></div>
@@ -66,12 +100,12 @@
             <div class="header-actions">
                 <!-- Navigation Links for Desktop -->
                 <nav class="desktop-nav" aria-label="Main Navigation">
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#experience" class="nav-link">Experience</a>
-                    <a href="#projects" class="nav-link">Projects</a>
-                    <a href="#skills" class="nav-link">Skills</a>
-                    <a href="#education" class="nav-link">Education</a>
-                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="#about" class="nav-link is-active" data-section="about">About</a>
+                    <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+                    <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                    <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                    <a href="#education" class="nav-link" data-section="education">Education</a>
+                    <a href="#contact" class="nav-link" data-section="contact">Contact</a>
                 </nav>
 
                 <div class="header-divider" aria-hidden="true"></div>
@@ -89,10 +123,10 @@
                 </button>
 
                 <!-- Resume Button -->
-                <a href="Amlan_Sarkar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-resume-header" aria-label="Open Resume in new tab">
+                <button type="button" class="btn-resume-header" data-open-resume="true" aria-label="Preview Resume">
                     <span>Resume</span>
-                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
+                    <i class="far fa-file-pdf" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     </header>
@@ -177,10 +211,10 @@
                                 <i class="far fa-copy" aria-hidden="true"></i>
                                 <span class="copy-label">Copy Email</span>
                             </button>
-                            <a href="Amlan_Sarkar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-craft btn-ghost-craft">
+                            <button type="button" class="btn-craft btn-ghost-craft" data-open-resume="true">
                                 <i class="far fa-file-pdf" aria-hidden="true"></i>
-                                <span>Resume</span>
-                            </a>
+                                <span>Preview Resume</span>
+                            </button>
                         </div>
 
                         <div class="hero-social-links">
@@ -194,7 +228,13 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Proof-of-Work Bento Telemetry Strip -->
+            <div id="bento-telemetry-grid" class="bento-telemetry-grid" aria-label="Proof of Work Metrics"></div>
         </section>
+
+        <!-- Active Skill-to-Proof Filter Banner (shown when a skill pill is selected) -->
+        <div id="active-filter-banner" class="active-filter-banner" hidden role="status" aria-live="polite"></div>
 
         <!-- Divider with Crosshair -->
         <div class="section-divider">
@@ -247,9 +287,9 @@
                 <div class="section-tag">
                     <span class="tag-num">03</span>
                     <span class="tag-slash">/</span>
-                    <span class="tag-title">SKILLS & EXPERTISE</span>
+                    <span class="tag-title">SKILLS &amp; EXPERTISE</span>
                 </div>
-                <span class="section-meta-caption">Technical &amp; Professional Skills</span>
+                <span class="section-meta-caption">Click any skill to highlight proof</span>
             </div>
 
             <div id="skills-grid" class="skills-craft-grid">
@@ -285,9 +325,12 @@
 
                 <!-- Certification Block -->
                 <div class="craft-subpanel">
-                    <div class="subpanel-title-row">
-                        <i class="fas fa-award" aria-hidden="true"></i>
-                        <h4 class="subpanel-title">Credentials &amp; Certifications</h4>
+                    <div class="subpanel-title-row subpanel-title-split">
+                        <div class="subpanel-title-left">
+                            <i class="fas fa-award" aria-hidden="true"></i>
+                            <h4 class="subpanel-title">Credentials &amp; Certifications</h4>
+                        </div>
+                        <div id="cert-filter-bar" class="cert-filter-bar" role="tablist" aria-label="Filter certifications by issuer"></div>
                     </div>
 
                     <div id="certifications-list"></div>
@@ -365,18 +408,27 @@
                     </a>
 
                     <!-- Resume Card -->
-                    <a href="Amlan_Sarkar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="channel-card hoverable">
+                    <button type="button" class="channel-card hoverable channel-card-btn" data-open-resume="true">
                         <div class="channel-icon-col">
                             <i class="far fa-file-pdf" aria-hidden="true"></i>
                         </div>
                         <div class="channel-info-col">
                             <span class="channel-label">Curriculum Vitae</span>
-                            <span class="channel-link">Amlan_Sarkar_Resume.pdf</span>
+                            <span class="channel-link">Preview &amp; Download PDF</span>
                         </div>
                         <span class="channel-action-arrow">
-                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            <i class="fas fa-expand" aria-hidden="true"></i>
                         </span>
-                    </a>
+                    </button>
+                </div>
+
+                <!-- Off the Clock / Interests Strip -->
+                <div class="off-the-clock-row">
+                    <span class="off-the-clock-label">
+                        <i class="fas fa-headphones" aria-hidden="true"></i>
+                        Off the clock
+                    </span>
+                    <div id="interests-strip" class="interests-strip"></div>
                 </div>
             </div>
         </section>
@@ -413,70 +465,8 @@
                 <button type="button" id="close-command-palette" class="cmd-esc-badge" aria-label="Close command palette">ESC</button>
             </div>
 
-            <div class="cmd-results-list" id="cmd-results" role="listbox">
-                <!-- Group: Navigation -->
-                <div class="cmd-group-label">Navigation</div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="navigate" data-target="#about">
-                    <i class="far fa-user cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">About &amp; Overview</span>
-                    <span class="cmd-item-shortcut">#about</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="navigate" data-target="#experience">
-                    <i class="far fa-building cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Experience (IIIT Ranchi)</span>
-                    <span class="cmd-item-shortcut">#experience</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="navigate" data-target="#projects">
-                    <i class="fas fa-layer-group cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Projects &amp; Work</span>
-                    <span class="cmd-item-shortcut">#projects</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="navigate" data-target="#skills">
-                    <i class="fas fa-code cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Skills &amp; Skills & Expertise</span>
-                    <span class="cmd-item-shortcut">#skills</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="navigate" data-target="#education">
-                    <i class="fas fa-graduation-cap cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Education &amp; Credentials</span>
-                    <span class="cmd-item-shortcut">#education</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="navigate" data-target="#contact">
-                    <i class="far fa-envelope cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Get in Touch</span>
-                    <span class="cmd-item-shortcut">#contact</span>
-                </div>
-
-                <!-- Group: Actions -->
-                <div class="cmd-group-label">Actions</div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="copy-email">
-                    <i class="far fa-copy cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Copy Email Address</span>
-                    <span class="cmd-item-shortcut">amlan.sarkar404@gmail.com</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="open-url" data-url="Amlan_Sarkar_Resume.pdf">
-                    <i class="far fa-file-pdf cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Open Resume (PDF)</span>
-                    <span class="cmd-item-shortcut">CV</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="toggle-theme">
-                    <i class="fas fa-circle-half-stroke cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">Toggle Dark / Light Mode</span>
-                    <span class="cmd-item-shortcut">T</span>
-                </div>
-
-                <!-- Group: External Links -->
-                <div class="cmd-group-label">External Links</div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="open-url" data-url="https://github.com/Amlan-Sarkar">
-                    <i class="fab fa-github cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">GitHub Profile</span>
-                    <span class="cmd-item-shortcut">github.com</span>
-                </div>
-                <div class="cmd-item" role="option" tabindex="0" data-action="open-url" data-url="https://www.linkedin.com/in/amlansarkar-">
-                    <i class="fab fa-linkedin cmd-item-icon" aria-hidden="true"></i>
-                    <span class="cmd-item-text">LinkedIn Profile</span>
-                    <span class="cmd-item-shortcut">linkedin.com</span>
-                </div>
+            <div class="cmd-results-list" id="cmd-results" role="listbox" aria-label="Command palette results">
+                <!-- Populated dynamically from portfolioData -->
             </div>
 
             <div class="cmd-footer-hints">
@@ -487,6 +477,81 @@
         </div>
     </div>
 
+    <!-- Project Case Study Slide-Over Drawer -->
+    <div id="case-study-drawer" class="drawer-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-project-title">
+        <div class="case-study-drawer-panel">
+            <div class="drawer-header">
+                <div class="drawer-header-meta">
+                    <span id="drawer-project-category" class="project-category">Case Study</span>
+                    <h2 id="drawer-project-title" class="drawer-title">Project Title</h2>
+                </div>
+                <button type="button" id="close-case-study-drawer" class="drawer-close-btn" aria-label="Close case study drawer">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="drawer-body" class="drawer-body"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Resume Preview Modal -->
+    <div id="resume-modal" class="resume-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+        <div class="resume-modal-box">
+            <div class="resume-modal-header">
+                <div class="resume-modal-title-group">
+                    <i class="far fa-file-pdf" aria-hidden="true"></i>
+                    <h2 id="resume-modal-title">Amlan_Sarkar_Resume.pdf</h2>
+                </div>
+                <div class="resume-modal-actions">
+                    <a href="Amlan_Sarkar_Resume.pdf" download="Amlan_Sarkar_Resume.pdf" class="btn-craft btn-primary-craft">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span>Download</span>
+                    </a>
+                    <a href="Amlan_Sarkar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-craft btn-ghost-craft">
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span>New Tab</span>
+                    </a>
+                    <button type="button" id="close-resume-modal" class="drawer-close-btn" aria-label="Close resume preview">
+                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="resume-modal-body">
+                <iframe id="resume-pdf-frame" title="Amlan Sarkar Resume PDF" src="about:blank" loading="lazy"></iframe>
+                <div class="resume-fallback-bar">
+                    <span>If your browser blocks inline PDF preview, use <strong>Download</strong> or <strong>New Tab</strong> above.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Floating Bottom Dock (<640px) -->
+    <nav class="mobile-dock" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-dock-item is-active" data-section="about" aria-label="About">
+            <i class="far fa-user" aria-hidden="true"></i>
+            <span>About</span>
+        </a>
+        <a href="#experience" class="mobile-dock-item" data-section="experience" aria-label="Experience">
+            <i class="far fa-building" aria-hidden="true"></i>
+            <span>Work</span>
+        </a>
+        <a href="#projects" class="mobile-dock-item" data-section="projects" aria-label="Projects">
+            <i class="fas fa-layer-group" aria-hidden="true"></i>
+            <span>Projects</span>
+        </a>
+        <a href="#skills" class="mobile-dock-item" data-section="skills" aria-label="Skills">
+            <i class="fas fa-code" aria-hidden="true"></i>
+            <span>Skills</span>
+        </a>
+        <a href="#education" class="mobile-dock-item" data-section="education" aria-label="Education">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            <span>Edu</span>
+        </a>
+        <button type="button" id="mobile-dock-cmd" class="mobile-dock-item" aria-label="Open Command Menu">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <span>Menu</span>
+        </button>
+    </nav>
+
     <!-- Floating Feedback Toast -->
     <div id="craft-toast" class="craft-toast" role="status" aria-live="polite">
         <i class="fas fa-check-circle toast-icon" aria-hidden="true"></i>
@@ -494,7 +559,7 @@
     </div>
 
     <!-- Data and Application Script -->
-    <script src="data.js?v=2.1"></script>
-    <script src="script.js?v=2.1"></script>
+    <script src="data.js?v=3.0"></script>
+    <script src="script.js?v=3.0"></script>
 </body>
 </html>
