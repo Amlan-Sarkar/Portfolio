@@ -207,6 +207,12 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/'/g, '&#39;');
     }
 
+    function formatInlineEmphasis(str) {
+        return escapeHtml(str)
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
     function getSkillTerms(skill) {
         const lower = skill.toLowerCase();
         return [lower, ...(SKILL_ALIASES[lower] || [])];
@@ -469,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <article class="project-card spotlight-card reveal-on-scroll" id="project-${escapeHtml(project.id)}">
                 ${project.banner ? `
                     <div class="project-banner-wrapper">
-                        <img class="project-banner-img" src="${escapeHtml(project.banner)}" alt="${escapeHtml(project.title)} banner" loading="lazy">
+                        <img class="project-banner-img" src="${escapeHtml(project.banner)}?v=3.2" alt="${escapeHtml(project.title)} banner" loading="lazy">
                         ${project.link ? `
                             <div class="banner-overlay-tags">
                                 <span class="banner-status-badge">
@@ -519,6 +525,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 ` : ''}
 
                 <p class="project-summary">${escapeHtml(project.summary)}</p>
+
+                ${project.cardHighlights?.length ? `
+                    <ul class="project-description">
+                        ${project.cardHighlights.map((item) => `<li>${formatInlineEmphasis(item)}</li>`).join('')}
+                    </ul>
+                ` : ''}
 
                 <div class="project-tech-stack">
                     ${project.techStack.map((tech) => `

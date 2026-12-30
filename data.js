@@ -92,7 +92,11 @@ const portfolioData = {
       category: "Data Analytics & Machine Learning",
       banner: "assets/bigmart-sales-banner.svg",
       summary:
-        "End-to-end retail sales analysis and prediction combining GroupKFold validation, conformal quantile intervals, store/category roll-ups, SHAP explainability, and an interactive Streamlit dashboard.",
+        "Leak-free retail demand forecasting and decision system combining 5-fold GroupKFold validation, calibrated conformal risk intervals, store/category roll-ups, and grouped SHAP explainability.",
+      cardHighlights: [
+        "**Benchmarked** 7 regression models under 5-fold GroupKFold (**XGBoost R² 0.6000**, **-34.7% RMSE** vs baseline), lifting SKU forecasts to **95.91% store roll-up accuracy** (**R² 0.9988**) and **94.92% category roll-up**.",
+        "**Calibrated** out-of-fold 90% conformal intervals (**90.0% coverage**) and top-quartile SKU detection (**0.8894 ROC-AUC**) inside a 4-tab Streamlit app with live **grouped SHAP** drivers."
+      ],
       metrics: [
         { value: "95.91%", label: "Store Roll-Up Acc", highlight: true },
         { value: "90.0%", label: "Conformal Coverage" },
@@ -147,7 +151,11 @@ const portfolioData = {
       category: "Machine Learning & Analytics",
       banner: "assets/stock-prediction-banner.svg",
       summary:
-        "End-to-end stock forecasting dashboard comparing 6 architectures against a Naive Persistence baseline across 5-fold walk-forward validation, volatility-scaled conformal bands, high-conviction directional accuracy, and strategy backtesting.",
+        "Leak-free equity forecasting workbench benchmarking 6 ML and Deep Learning architectures against Naive Persistence with 5-fold walk-forward CV, conformal risk bands, and strategy backtesting.",
+      cardHighlights: [
+        "**Re-architected** scaling around stationary returns and 11 technical indicators across a 60-day lookback, reaching **99.02% walk-forward accuracy** (**R² 0.9968**, 1,135 days) and **R² 0.8510** on the 125-day Testset.",
+        "**Delivered** **+11.00% strategy returns** (**Sharpe 1.08** vs +6.62% Buy & Hold), **68.42% Top-30% high-conviction DA** (vs 44.00% Naive), and **97.6% conformal band coverage** inside a 5-tab Streamlit + SHAP dashboard."
+      ],
       metrics: [
         { value: "R² 0.9968", label: "5-Fold Walk-Forward", highlight: true },
         { value: "97.6%", label: "Conformal Coverage" },
@@ -203,7 +211,11 @@ const portfolioData = {
       linkLabel: "Releases",
       drawerLinkLabel: "View Release v1.4.7",
       summary:
-        "Local-first Windows & Android media downloader combining a hardened FastAPI + SSE desktop backend and native Kotlin + Jetpack Compose Android app with live queue telemetry, resilient extraction, and zero telemetry.",
+        "Local-first Windows & Android media downloader combining a hardened FastAPI + SSE desktop backend and native Kotlin + Jetpack Compose app with live telemetry and zero tracking.",
+      cardHighlights: [
+        "**Engineered** a dual-platform downloader across **1,000+ media sites** (up to 4K video and 4 audio codecs) featuring **live SSE telemetry**, pause/resume queues, Win32 system tray mode, and native **Android SAF** storage.",
+        "**Hardened** local control surfaces via `127.0.0.1` binding, startup cryptographic **X-Auth-Token**, cross-site & path-traversal guards, HTTP 403 auto-retry, **4 automated test suites**, and **SHA-256** checksummed releases."
+      ],
       metrics: [
         { value: "v1.4.7", label: "Windows & Android", highlight: true },
         { value: "1,000+", label: "Supported Sources" },

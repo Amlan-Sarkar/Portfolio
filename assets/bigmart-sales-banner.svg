@@ -64,11 +64,38 @@
   <circle cx="880" cy="360" r="30" fill="url(#hub)" filter="url(#glow)"/>
 
   <!-- Header -->
-  <text x="60" y="110" font-family="'Geist Mono', Consolas, monospace" font-size="15" letter-spacing="3" fill="#fbbf24">RETAIL ANALYTICS · SALES FORECASTING</text>
-  <text x="60" y="186" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="60" font-weight="700" fill="#fdf8ef" letter-spacing="-1.5">BigMart Sales</text>
-  <text x="60" y="250" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="60" font-weight="700" fill="#fdf8ef" letter-spacing="-1.5">Intelligence</text>
-  <text x="60" y="306" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="21" fill="#a8a29e">Forecasting item-outlet sales across a retail network,</text>
-  <text x="60" y="336" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="21" fill="#a8a29e">and turning model output into pricing and stock decisions.</text>
+  <text x="60" y="102" font-family="'Geist Mono', Consolas, monospace" font-size="15" letter-spacing="3" fill="#fbbf24">RETAIL ANALYTICS · SALES FORECASTING</text>
+  <text x="60" y="176" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="58" font-weight="700" fill="#fdf8ef" letter-spacing="-1.5">BigMart Sales</text>
+  <text x="60" y="238" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="58" font-weight="700" fill="#fdf8ef" letter-spacing="-1.5">Intelligence</text>
+  <text x="60" y="290" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#a8a29e">Forecasting item-outlet sales across 1,559 SKUs &amp; 10 outlets,</text>
+  <text x="60" y="318" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#a8a29e">turning GroupKFold predictions into calibrated retail decisions.</text>
+
+  <!-- Hero KPI Strip -->
+  <g>
+    <text x="60" y="405" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#34d399" letter-spacing="-1">95.91%</text>
+    <text x="60" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#a8a29e">Store Roll-Up Acc</text>
+
+    <text x="255" y="405" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#fbbf24" letter-spacing="-1">90.0%</text>
+    <text x="255" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#a8a29e">Conformal Coverage</text>
+
+    <text x="435" y="405" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#fdf8ef" letter-spacing="-1">0.8894</text>
+    <text x="435" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#a8a29e">Top-25% SKU AUC</text>
+  </g>
+
+  <!-- Highlight Pills -->
+  <g font-family="'Geist Mono', Consolas, monospace" font-size="12.5">
+    <rect x="60" y="468" width="166" height="32" rx="16" fill="#18120c" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <circle cx="78" cy="484" r="3.5" fill="#fbbf24"/>
+    <text x="90" y="489" fill="#fde68a">5-Fold GroupKFold</text>
+
+    <rect x="238" y="468" width="144" height="32" rx="16" fill="#0d1a16" stroke="#10b981" stroke-opacity="0.45"/>
+    <circle cx="256" cy="484" r="3.5" fill="#34d399"/>
+    <text x="268" y="489" fill="#a7f3d0">Grouped SHAP</text>
+
+    <rect x="394" y="468" width="156" height="32" rx="16" fill="#141418" stroke="#ffffff" stroke-opacity="0.22"/>
+    <circle cx="412" cy="484" r="3.5" fill="#38bdf8"/>
+    <text x="424" y="489" fill="#e7e5e4">4-Tab Streamlit</text>
+  </g>
 
   <!-- Tech tags -->
   <g font-family="'Geist Mono', Consolas, monospace" font-size="14">

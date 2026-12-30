@@ -75,11 +75,38 @@
   </g>
 
   <!-- Header -->
-  <text x="60" y="110" font-family="'Geist Mono', Consolas, monospace" font-size="15" letter-spacing="3" fill="#00d2ff">WINDOWS DESKTOP · NATIVE ANDROID</text>
-  <text x="60" y="192" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc" letter-spacing="-1.5">Droply</text>
-  <text x="60" y="252" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="600" fill="#c7d2fe">Cross-Platform Media Engine</text>
-  <text x="60" y="308" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="21" fill="#94a3b8">Local-first downloader for Windows and Android,</text>
-  <text x="60" y="338" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="21" fill="#94a3b8">with live SSE telemetry, SAF storage, and zero tracking.</text>
+  <text x="60" y="102" font-family="'Geist Mono', Consolas, monospace" font-size="15" letter-spacing="3" fill="#00d2ff">WINDOWS DESKTOP · NATIVE ANDROID</text>
+  <text x="60" y="182" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="62" font-weight="700" fill="#f8fafc" letter-spacing="-1.5">Droply</text>
+  <text x="60" y="236" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="600" fill="#c7d2fe">Cross-Platform Media Engine</text>
+  <text x="60" y="288" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#94a3b8">Local-first downloader for Windows and Android,</text>
+  <text x="60" y="316" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#94a3b8">with live SSE telemetry, SAF storage, and zero tracking.</text>
+
+  <!-- Hero KPI Strip -->
+  <g>
+    <text x="60" y="405" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#00d2ff" letter-spacing="-1">v1.4.7</text>
+    <text x="60" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#94a3b8">Win 10/11 &amp; Android</text>
+
+    <text x="235" y="405" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#f8fafc" letter-spacing="-1">1,000+</text>
+    <text x="235" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#94a3b8">Media Sources</text>
+
+    <text x="415" y="405" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#34d399" letter-spacing="-1">100%</text>
+    <text x="415" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#94a3b8">Local · 0 Telemetry</text>
+  </g>
+
+  <!-- Highlight Pills -->
+  <g font-family="'Geist Mono', Consolas, monospace" font-size="12.5">
+    <rect x="60" y="468" width="164" height="32" rx="16" fill="#0d1b2e" stroke="#00d2ff" stroke-opacity="0.45"/>
+    <circle cx="78" cy="484" r="3.5" fill="#00d2ff"/>
+    <text x="90" y="489" fill="#a5f3fc">X-Auth-Token API</text>
+
+    <rect x="236" y="468" width="152" height="32" rx="16" fill="#13162a" stroke="#6366f1" stroke-opacity="0.45"/>
+    <circle cx="254" cy="484" r="3.5" fill="#818cf8"/>
+    <text x="266" y="489" fill="#e0e7ff">SSE Live Queue</text>
+
+    <rect x="400" y="468" width="168" height="32" rx="16" fill="#0b201b" stroke="#10b981" stroke-opacity="0.45"/>
+    <circle cx="418" cy="484" r="3.5" fill="#34d399"/>
+    <text x="430" y="489" fill="#a7f3d0">SHA-256 Releases</text>
+  </g>
 
   <!-- Tech tags -->
   <g font-family="'Geist Mono', Consolas, monospace" font-size="14">
