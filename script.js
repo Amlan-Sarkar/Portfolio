@@ -148,7 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const emailToCopy = portfolioData?.personalInfo?.email || 'amlan.sarkar404@gmail.com';
-    const phoneToCopy = portfolioData?.personalInfo?.phone || '+91 62991-05883';
 
     const heroCopyBtn = document.getElementById('copy-email-btn');
     if (heroCopyBtn) {
@@ -930,7 +929,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!resumeModal) return;
         lastFocusedBeforeModal = document.activeElement;
         const pdfPath = portfolioData?.personalInfo?.resumeFile || 'Amlan_Sarkar_Resume.pdf';
-        const targetSrc = `${pdfPath}?v=3.6#view=FitH`;
+        const targetSrc = `${pdfPath}?v=3.7#view=FitH`;
         if (resumeFrame && resumeFrame.getAttribute('src') !== targetSrc) {
             resumeFrame.setAttribute('src', targetSrc);
         }
@@ -1032,11 +1031,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="cmd-item-text">Copy Email Address</span>
                 <span class="cmd-item-shortcut">${escapeHtml(emailToCopy)}</span>
             </div>
-            <div class="cmd-item" role="option" tabindex="0" data-action="copy-phone">
-                <i class="fas fa-phone cmd-item-icon" aria-hidden="true"></i>
-                <span class="cmd-item-text">Copy Phone Number</span>
-                <span class="cmd-item-shortcut">${escapeHtml(phoneToCopy)}</span>
-            </div>
             <div class="cmd-item" role="option" tabindex="0" data-action="toggle-theme">
                 <i class="fas fa-circle-half-stroke cmd-item-icon" aria-hidden="true"></i>
                 <span class="cmd-item-text">Toggle Dark / Light Mode</span>
@@ -1134,8 +1128,6 @@ document.addEventListener('DOMContentLoaded', () => {
             openResumeModal();
         } else if (action === 'copy-email') {
             copyTextToClipboard(emailToCopy, emailToCopy, heroCopyBtn);
-        } else if (action === 'copy-phone') {
-            copyTextToClipboard(phoneToCopy, phoneToCopy);
         } else if (action === 'toggle-theme') {
             toggleTheme(true);
         } else if (action === 'open-url' && url) {

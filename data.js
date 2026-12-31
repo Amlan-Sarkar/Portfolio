@@ -7,7 +7,6 @@ const portfolioData = {
     location: "Ranchi, Jharkhand, India",
     timezone: "Asia/Kolkata",
     utcOffset: "+05:30",
-    phone: "+91 62991-05883",
     email: "amlan.sarkar404@gmail.com",
     linkedin: "https://www.linkedin.com/in/amlansarkar-",
     github: "https://github.com/Amlan-Sarkar",
