@@ -930,8 +930,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!resumeModal) return;
         lastFocusedBeforeModal = document.activeElement;
         const pdfPath = portfolioData?.personalInfo?.resumeFile || 'Amlan_Sarkar_Resume.pdf';
-        if (resumeFrame && (!resumeFrame.getAttribute('src') || resumeFrame.getAttribute('src') === 'about:blank')) {
-            resumeFrame.setAttribute('src', pdfPath);
+        const targetSrc = `${pdfPath}?v=3.3#view=FitH`;
+        if (resumeFrame && resumeFrame.getAttribute('src') !== targetSrc) {
+            resumeFrame.setAttribute('src', targetSrc);
         }
         resumeModal.classList.add('is-open');
         resumeModal.setAttribute('aria-hidden', 'false');
