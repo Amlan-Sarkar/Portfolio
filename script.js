@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <article class="project-card spotlight-card reveal-on-scroll" id="project-${escapeHtml(project.id)}">
                 ${project.banner ? `
                     <div class="project-banner-wrapper">
-                        <img class="project-banner-img" src="${escapeHtml(project.banner)}?v=3.2" alt="${escapeHtml(project.title)} banner" loading="lazy">
+                        <img class="project-banner-img" src="${escapeHtml(project.banner)}?v=3.4" alt="${escapeHtml(project.title)} banner" loading="lazy">
                         ${project.link ? `
                             <div class="banner-overlay-tags">
                                 <span class="banner-status-badge">
@@ -772,31 +772,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         return `
-            <svg viewBox="0 0 540 185" class="drawer-visual-svg" role="img" aria-label="Droply cross-platform Windows and Android architecture with hardened local API">
+            <svg viewBox="0 0 540 185" class="drawer-visual-svg" role="img" aria-label="Droply cross-platform Windows and Android architecture running 100% locally">
                 <text x="14" y="20" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">DUAL-PLATFORM ARCHITECTURE · RELEASE v1.4.7 · 100% LOCAL EXECUTION</text>
 
                 <rect x="14" y="34" width="160" height="46" rx="6" fill="var(--bg-subtle)" stroke="var(--accent-border)"/>
                 <text x="24" y="51" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">WINDOWS DESKTOP</text>
-                <text x="24" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">FastAPI · SSE · WebView2</text>
+                <text x="24" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">FastAPI · Live Queue · Tray</text>
 
                 <rect x="190" y="34" width="160" height="46" rx="6" fill="var(--emerald-subtle)" stroke="var(--emerald-border)"/>
-                <text x="200" y="51" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">RESILIENT CORE</text>
-                <text x="200" y="67" fill="var(--emerald)" font-family="var(--font-sans)" font-size="11" font-weight="600">1,000+ Sites · 403 Retry</text>
+                <text x="200" y="51" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">RELIABLE ENGINE</text>
+                <text x="200" y="67" fill="var(--emerald)" font-family="var(--font-sans)" font-size="11" font-weight="600">1,000+ Sites · Auto-Retry</text>
 
                 <rect x="366" y="34" width="160" height="46" rx="6" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
-                <text x="376" y="51" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">ANDROID NATIVE</text>
-                <text x="376" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">Kotlin · Compose · SAF</text>
+                <text x="376" y="51" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">ANDROID MOBILE</text>
+                <text x="376" y="67" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="11" font-weight="600">Share Menu · Folder Picker</text>
 
                 <line x1="14" y1="98" x2="526" y2="98" stroke="var(--border)" stroke-dasharray="4 4"/>
-                <text x="14" y="118" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">LOCAL-FIRST SECURITY &amp; VERIFIED RELEASE PIPELINE</text>
+                <text x="14" y="118" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="10">LOCAL-FIRST PRIVACY &amp; VERIFIED RELEASE PIPELINE</text>
 
                 <rect x="14" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
-                <text x="24" y="147" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">API GUARD</text>
-                <text x="24" y="160" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">127.0.0.1 · X-Auth-Token</text>
+                <text x="24" y="147" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">LOCALHOST ONLY</text>
+                <text x="24" y="160" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">127.0.0.1 · Token Guarded</text>
 
                 <rect x="190" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
                 <text x="200" y="147" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">PRIVACY</text>
-                <text x="200" y="160" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">Zero Telemetry · Subpath</text>
+                <text x="200" y="160" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10.5" font-weight="600">No Ads · Zero Tracking</text>
 
                 <rect x="366" y="132" width="160" height="36" rx="6" fill="var(--bg-subtle)" stroke="var(--border)"/>
                 <text x="376" y="147" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="9">DELIVERY</text>
@@ -930,7 +930,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!resumeModal) return;
         lastFocusedBeforeModal = document.activeElement;
         const pdfPath = portfolioData?.personalInfo?.resumeFile || 'Amlan_Sarkar_Resume.pdf';
-        const targetSrc = `${pdfPath}?v=3.3#view=FitH`;
+        const targetSrc = `${pdfPath}?v=3.4#view=FitH`;
         if (resumeFrame && resumeFrame.getAttribute('src') !== targetSrc) {
             resumeFrame.setAttribute('src', targetSrc);
         }

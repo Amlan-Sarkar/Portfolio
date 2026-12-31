@@ -94,8 +94,8 @@ const portfolioData = {
       summary:
         "Leak-free retail demand forecasting and decision system combining 5-fold GroupKFold validation, calibrated conformal risk intervals, store/category roll-ups, and grouped SHAP explainability.",
       cardHighlights: [
-        "**Benchmarked** 7 regression models under 5-fold GroupKFold (**XGBoost R² 0.6000**, **-34.7% RMSE** vs baseline), lifting SKU forecasts to **95.91% store roll-up accuracy** (**R² 0.9988**) and **94.92% category roll-up**.",
-        "**Calibrated** out-of-fold 90% conformal intervals (**90.0% coverage**) and top-quartile SKU detection (**0.8894 ROC-AUC**) inside a 4-tab Streamlit app with live **grouped SHAP** drivers."
+        "Benchmarked 7 regression models under 5-fold GroupKFold (**XGBoost R² 0.6000**, **-34.7% RMSE**), lifting SKU predictions to **95.91% store roll-up accuracy** (R² 0.9988) and **94.92% category roll-up**.",
+        "Calibrated out-of-fold 90% risk intervals (**90.0% coverage**) and top-quartile SKU classification (**0.8894 ROC-AUC**) inside a 4-tab Streamlit app with live grouped SHAP drivers."
       ],
       metrics: [
         { value: "95.91%", label: "Store Roll-Up Acc", highlight: true },
@@ -153,8 +153,8 @@ const portfolioData = {
       summary:
         "Leak-free equity forecasting workbench benchmarking 6 ML and Deep Learning architectures against Naive Persistence with 5-fold walk-forward CV, conformal risk bands, and strategy backtesting.",
       cardHighlights: [
-        "**Re-architected** scaling around stationary returns and 11 technical indicators across a 60-day lookback, reaching **99.02% walk-forward accuracy** (**R² 0.9968**, 1,135 days) and **R² 0.8510** on the 125-day Testset.",
-        "**Delivered** **+11.00% strategy returns** (**Sharpe 1.08** vs +6.62% Buy & Hold), **68.42% Top-30% high-conviction DA** (vs 44.00% Naive), and **97.6% conformal band coverage** inside a 5-tab Streamlit + SHAP dashboard."
+        "Rebuilt scaling around stationary returns and 11 technical indicators across a 60-day lookback, reaching **99.02% walk-forward accuracy** (**R² 0.9968**, 1,135 days) and **R² 0.8510** on the 125-day holdout.",
+        "Delivered **+11.00% strategy returns** (**Sharpe 1.08** vs +6.62% Buy & Hold), **68.42% Top-30% high-conviction DA** (vs 44.00% Naive), and **97.6% risk-band coverage** inside a 5-tab Streamlit + SHAP dashboard."
       ],
       metrics: [
         { value: "R² 0.9968", label: "5-Fold Walk-Forward", highlight: true },
@@ -204,57 +204,52 @@ const portfolioData = {
 
     {
       id: "droply",
-      title: "Droply — Cross-Platform Media Engine",
+      title: "Droply - Cross-Platform Media Engine",
       category: "Full-Stack Desktop & Android App",
       banner: "assets/droply-banner.svg",
       linkBadge: "Release v1.4.7",
       linkLabel: "Releases",
       drawerLinkLabel: "View Release v1.4.7",
       summary:
-        "Local-first Windows & Android media downloader combining a hardened FastAPI + SSE desktop backend and native Kotlin + Jetpack Compose app with live telemetry and zero tracking.",
+        "Local-first video and audio downloader for Windows and Android with live progress tracking, playlist folders, and zero ads or tracking.",
       cardHighlights: [
-        "**Engineered** a dual-platform downloader across **1,000+ media sites** (up to 4K video and 4 audio codecs) featuring **live SSE telemetry**, pause/resume queues, Win32 system tray mode, and native **Android SAF** storage.",
-        "**Hardened** local control surfaces via `127.0.0.1` binding, startup cryptographic **X-Auth-Token**, cross-site & path-traversal guards, HTTP 403 auto-retry, **4 automated test suites**, and **SHA-256** checksummed releases."
+        "Built a Windows 10/11 and Android downloader supporting **1,000+ media sites** with up to **4K video**, 4 audio formats, pause/resume queues, and live progress tracking.",
+        "Runs **100% locally** with automatic error retries, Windows system tray background mode, Android Share-menu integration, and automated backend tests."
       ],
       metrics: [
         { value: "v1.4.7", label: "Windows & Android", highlight: true },
-        { value: "1,000+", label: "Supported Sources" },
-        { value: "FastAPI", label: "SSE · WebView2 UI" },
-        { value: "100% Local", label: "Zero Telemetry" }
+        { value: "1,000+", label: "Supported Sites" },
+        { value: "FastAPI", label: "Python · Live Queue" },
+        { value: "100% Local", label: "Zero Tracking" }
       ],
       descriptions: [
-        "Engineered a cross-platform media downloader in Python (FastAPI + Edge WebView2 on Windows 10/11) and native Kotlin + Jetpack Compose on Android 7.0+ supporting 1,000+ media sites up to 4K/2160p and 4 audio codecs (MP3 320kbps, AAC/M4A, OPUS, WAV).",
-        "Built a real-time Server-Sent Events (SSE) progress, speed, and ETA pipeline with pause/resume recovery, batch queue parsing, URL drag-and-drop, and a Win32 System Tray background mode with completion alerts.",
-        "Implemented hardened local security: 127.0.0.1-only binding, Host & cross-site origin checks, startup cryptographic X-Auth-Token gating all API/SSE routes, traversal guards (is_safe_subpath), and SHA-256 checksummed releases.",
-        "Added self-healing runtime tooling including Deno JS challenge solving, curl_cffi TLS impersonation, HTTP 403 Stable/Nightly extractor auto-retry, SponsorBlock segment skipping, and in-app Windows/Android updaters.",
-        "Built native Android System Share integration, foreground download service, MediaStore/SAF storage routing (Movies/Music/Custom folders), and Netscape cookies.txt authentication alongside automated API, engine, and hardening test suites."
+        "Built a desktop (Windows 10/11) and mobile (Android 7.0+) media downloader supporting 1,000+ websites with up to 4K video quality, 4 audio formats (MP3, M4A, OPUS, WAV), and automatic playlist folders.",
+        "Added real-time progress, speed, and ETA tracking with pause/resume queues, batch link downloads, drag-and-drop URLs, and background downloads from the Windows system tray.",
+        "Built a companion Android app with System Share menu support, folder selection, and in-app updates so links can be saved directly from browsers or social apps.",
+        "Runs completely offline/local with zero ads or tracking, automatic error retries, automated test suites, and SHA-256 verified Windows and Android releases."
       ],
       caseStudy: {
         problem:
-          "Build a fast, privacy-preserving media downloader for Windows and Android that survives frequent upstream extractor/bot-challenge breakages while locking down local HTTP control surfaces against cross-site or traversal attacks.",
+          "Build a fast, privacy-friendly video and audio downloader for Windows and Android that handles playlists and batch queues reliably without external tracking or ads.",
         pipeline: [
-          { step: "1. Hardened API", detail: "127.0.0.1 FastAPI server + X-Auth-Token & origin checks" },
-          { step: "2. Resilient Core", detail: "yt-dlp, Deno EJS, curl_cffi TLS & 403 auto-retry" },
-          { step: "3. Live SSE Queue", detail: "Pause/resume persistence, speed, ETA & Win32 tray" },
-          { step: "4. Native Android", detail: "Kotlin + Jetpack Compose, Share intent, MediaStore & SAF" },
-          { step: "5. CI & Releases", detail: "4 pytest suites, Inno Setup/Portable ZIP, APK & SHA256SUMS" }
+          { step: "1. Local API Server", detail: "Localhost-only Python FastAPI backend with token protection" },
+          { step: "2. Reliable Downloads", detail: "Supports 1,000+ sites with automatic error retries" },
+          { step: "3. Live Queue & Tray", detail: "Real-time progress, speed, ETA & pause/resume queues" },
+          { step: "4. Android Companion", detail: "Share-menu link import, folder picker & in-app updates" },
+          { step: "5. Tested Releases", detail: "Automated test suites with verified EXE, ZIP & APK builds" }
         ],
-        drivers: ["Zero-Telemetry Local Architecture", "X-Auth-Token & Traversal Hardening", "Dual-Platform Windows + Android"],
+        drivers: ["100% Local Privacy (No Tracking)", "Pause/Resume Batch Queue", "Windows + Android Support"],
         modelsEvaluated: [
-          { name: "Windows Desktop (v1.4.7)", badge: "Selected", note: "FastAPI + SSE + Edge WebView2 + Win32 Tray" },
-          { name: "Android Native Edition", badge: "Selected", note: "Kotlin + Jetpack Compose + youtubedl-android" },
-          { name: "Extraction & Hardening", badge: "Verified", note: "Deno JS, curl_cffi TLS, X-Auth-Token, SHA-256" },
-          { name: "Automated Test Suite", badge: "Verified", note: "API, Engine, Hardening/Updater & Download tests" }
+          { name: "Windows Desktop (v1.4.7)", badge: "Selected", note: "FastAPI + Live Progress + System Tray" },
+          { name: "Android App (v1.4.7)", badge: "Selected", note: "System Share Menu + Folder Selection + Updater" },
+          { name: "Privacy & Reliability", badge: "Verified", note: "Localhost-only execution + SHA-256 releases" },
+          { name: "Automated Test Suite", badge: "Verified", note: "API, engine, updater & download tests" }
         ],
         visualType: "droply"
       },
       techStack: [
         "Python",
         "FastAPI",
-        "Kotlin",
-        "Jetpack Compose",
-        "WebView2",
-        "FFmpeg",
         "GitHub"
       ],
       link: "https://github.com/Amlan-Sarkar/Droply/releases",

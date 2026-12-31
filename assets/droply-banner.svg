@@ -48,11 +48,11 @@
     <text x="953" y="320" text-anchor="end" font-family="'Geist Mono', Consolas, monospace" font-size="11.5" fill="#00d2ff">84%</text>
     <rect x="657" y="332" width="296" height="8" rx="4" fill="#1e293b"/>
     <rect x="657" y="332" width="248" height="8" rx="4" fill="url(#progressBar)"/>
-    <text x="657" y="357" font-family="'Geist Mono', Consolas, monospace" font-size="10.5" fill="#94a3b8">SSE Stream · 18.4 MB/s · ETA 00:04</text>
+    <text x="657" y="357" font-family="'Geist Mono', Consolas, monospace" font-size="10.5" fill="#94a3b8">Live Progress · 18.4 MB/s · ETA 00:04</text>
 
     <!-- Security pill inside -->
     <rect x="641" y="384" width="154" height="28" rx="6" fill="#0b241d" stroke="#10b981" stroke-opacity="0.4"/>
-    <text x="718" y="402" text-anchor="middle" font-family="'Geist Mono', Consolas, monospace" font-size="10.5" fill="#34d399">X-Auth-Token OK</text>
+    <text x="718" y="402" text-anchor="middle" font-family="'Geist Mono', Consolas, monospace" font-size="10.5" fill="#34d399">100% Local Server</text>
     <rect x="805" y="384" width="164" height="28" rx="6" fill="#121a33" stroke="#6366f1" stroke-opacity="0.35"/>
     <text x="887" y="402" text-anchor="middle" font-family="'Geist Mono', Consolas, monospace" font-size="10.5" fill="#a5b4fc">Tray Queue Active</text>
   </g>
@@ -62,12 +62,12 @@
     <rect x="1014" y="210" width="136" height="252" rx="22" fill="#0b1020" stroke="#3ddc84" stroke-opacity="0.55" stroke-width="2"/>
     <rect x="1062" y="222" width="40" height="4" rx="2" fill="#334155"/>
     <text x="1032" y="254" font-family="'Geist Mono', Consolas, monospace" font-size="10" fill="#3ddc84">ANDROID APK</text>
-    <text x="1032" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Compose UI</text>
+    <text x="1032" y="274" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Mobile App</text>
     <rect x="1028" y="290" width="108" height="36" rx="8" fill="#131c36" stroke="#ffffff" stroke-opacity="0.1"/>
     <text x="1038" y="306" font-family="'Geist Mono', Consolas, monospace" font-size="9.5" fill="#94a3b8">SHARE INTENT</text>
     <text x="1038" y="320" font-family="'Geist Mono', Consolas, monospace" font-size="9.5" fill="#00d2ff">Auto-Queued</text>
     <rect x="1028" y="336" width="108" height="36" rx="8" fill="#131c36" stroke="#ffffff" stroke-opacity="0.1"/>
-    <text x="1038" y="352" font-family="'Geist Mono', Consolas, monospace" font-size="9.5" fill="#94a3b8">STORAGE SAF</text>
+    <text x="1038" y="352" font-family="'Geist Mono', Consolas, monospace" font-size="9.5" fill="#94a3b8">SAVE FOLDER</text>
     <text x="1038" y="366" font-family="'Geist Mono', Consolas, monospace" font-size="9.5" fill="#34d399">Movies/Droply</text>
     <rect x="1028" y="382" width="108" height="36" rx="8" fill="#131c36" stroke="#ffffff" stroke-opacity="0.1"/>
     <text x="1038" y="398" font-family="'Geist Mono', Consolas, monospace" font-size="9.5" fill="#94a3b8">CODECS</text>
@@ -79,7 +79,7 @@
   <text x="60" y="182" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="62" font-weight="700" fill="#f8fafc" letter-spacing="-1.5">Droply</text>
   <text x="60" y="236" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="600" fill="#c7d2fe">Cross-Platform Media Engine</text>
   <text x="60" y="288" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#94a3b8">Local-first downloader for Windows and Android,</text>
-  <text x="60" y="316" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#94a3b8">with live SSE telemetry, SAF storage, and zero tracking.</text>
+  <text x="60" y="316" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#94a3b8">with live progress tracking, playlists, and zero ads.</text>
 
   <!-- Hero KPI Strip -->
   <g>
@@ -90,22 +90,22 @@
     <text x="235" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#94a3b8">Media Sources</text>
 
     <text x="415" y="405" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" fill="#34d399" letter-spacing="-1">100%</text>
-    <text x="415" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#94a3b8">Local · 0 Telemetry</text>
+    <text x="415" y="432" font-family="'Geist Mono', Consolas, monospace" font-size="13.5" fill="#94a3b8">Local · No Tracking</text>
   </g>
 
   <!-- Highlight Pills -->
   <g font-family="'Geist Mono', Consolas, monospace" font-size="12.5">
-    <rect x="60" y="468" width="164" height="32" rx="16" fill="#0d1b2e" stroke="#00d2ff" stroke-opacity="0.45"/>
+    <rect x="60" y="468" width="150" height="32" rx="16" fill="#0d1b2e" stroke="#00d2ff" stroke-opacity="0.45"/>
     <circle cx="78" cy="484" r="3.5" fill="#00d2ff"/>
-    <text x="90" y="489" fill="#a5f3fc">X-Auth-Token API</text>
+    <text x="90" y="489" fill="#a5f3fc">100% Local App</text>
 
-    <rect x="236" y="468" width="152" height="32" rx="16" fill="#13162a" stroke="#6366f1" stroke-opacity="0.45"/>
-    <circle cx="254" cy="484" r="3.5" fill="#818cf8"/>
-    <text x="266" y="489" fill="#e0e7ff">SSE Live Queue</text>
+    <rect x="222" y="468" width="176" height="32" rx="16" fill="#13162a" stroke="#6366f1" stroke-opacity="0.45"/>
+    <circle cx="240" cy="484" r="3.5" fill="#818cf8"/>
+    <text x="252" y="489" fill="#e0e7ff">Pause / Resume Queue</text>
 
-    <rect x="400" y="468" width="168" height="32" rx="16" fill="#0b201b" stroke="#10b981" stroke-opacity="0.45"/>
-    <circle cx="418" cy="484" r="3.5" fill="#34d399"/>
-    <text x="430" y="489" fill="#a7f3d0">SHA-256 Releases</text>
+    <rect x="410" y="468" width="166" height="32" rx="16" fill="#0b201b" stroke="#10b981" stroke-opacity="0.45"/>
+    <circle cx="428" cy="484" r="3.5" fill="#34d399"/>
+    <text x="440" y="489" fill="#a7f3d0">SHA-256 Releases</text>
   </g>
 
   <!-- Tech tags -->
@@ -114,13 +114,11 @@
     <text x="102" y="630" text-anchor="middle" fill="#cbd5e1">Python</text>
     <rect x="154" y="610" width="96" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
     <text x="202" y="630" text-anchor="middle" fill="#cbd5e1">FastAPI</text>
-    <rect x="260" y="610" width="86" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="303" y="630" text-anchor="middle" fill="#cbd5e1">Kotlin</text>
-    <rect x="356" y="610" width="152" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="432" y="630" text-anchor="middle" fill="#cbd5e1">Jetpack Compose</text>
-    <rect x="518" y="610" width="102" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="569" y="630" text-anchor="middle" fill="#cbd5e1">WebView2</text>
-    <rect x="630" y="610" width="88" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="674" y="630" text-anchor="middle" fill="#cbd5e1">FFmpeg</text>
+    <rect x="260" y="610" width="96" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="308" y="630" text-anchor="middle" fill="#cbd5e1">Windows</text>
+    <rect x="366" y="610" width="96" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="414" y="630" text-anchor="middle" fill="#cbd5e1">Android</text>
+    <rect x="472" y="610" width="88" height="30" rx="15" fill="#0f1529" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="516" y="630" text-anchor="middle" fill="#cbd5e1">GitHub</text>
   </g>
 </svg>
