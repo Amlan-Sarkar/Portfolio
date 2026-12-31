@@ -18,7 +18,7 @@ const portfolioData = {
   about: {
     title: "About Me",
     description:
-      "B.Tech Computer Science & Engineering student specializing in Data Science. I work with Python, SQL, data analysis, visualization, feature engineering, and machine learning to turn raw data into meaningful insights and practical solutions."
+      "B.Tech Computer Science & Engineering student specializing in Data Science with hands-on internship experience in Data Analytics and Machine Learning. Proficient in Python, SQL, exploratory data analysis, predictive modeling, and interactive dashboards to turn raw data into reliable insights and practical software."
   },
 
   education: [

@@ -930,7 +930,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!resumeModal) return;
         lastFocusedBeforeModal = document.activeElement;
         const pdfPath = portfolioData?.personalInfo?.resumeFile || 'Amlan_Sarkar_Resume.pdf';
-        const targetSrc = `${pdfPath}?v=3.4#view=FitH`;
+        const targetSrc = `${pdfPath}?v=3.5#view=FitH`;
         if (resumeFrame && resumeFrame.getAttribute('src') !== targetSrc) {
             resumeFrame.setAttribute('src', targetSrc);
         }
